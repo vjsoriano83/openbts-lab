@@ -20,6 +20,35 @@ El repositorio irá creciendo con la serie: cada episodio añadirá su material.
 |---|---|---|
 | 0 | [Francia apagó el 2G. Yo acabo de encender uno en mi garaje](https://www.linkedin.com/pulse/francia-apag%C3%B3-el-2g-yo-acabo-de-encender-uno-en-mi-soriano-t%C3%A1rrega-uppde/) | [fotos](fotos/), [diagramas](img/), [parches](parches/) |
 
+## Próximos episodios
+
+La serie recorre la red elemento a elemento, siempre con lo que se ve en el equipo. El orden
+puede cambiar según vayan las pruebas:
+
+- 1 · El móvil y sus identidades (IMSI, IMEI, TMSI)
+- 2 · La interfaz radio (I): la celda se anuncia
+- 3 · La interfaz radio (II): canales, potencia y distancia
+- 4 · La BTS: una radio definida por software
+- 5 · Abis y la BSC: lo que OpenBTS se ahorra
+- 6 · La MSC: el cerebro es una centralita
+- 7 · HLR y VLR: la memoria de la red
+- 8 · El SMSC: mensajes que esperan
+- 9 · Dos centrales que se hablan: la interconexión con la centralita de casa
+- 9b · El 112: cómo sabe la red adónde mandar una emergencia
+- 10 · La tarjeta SIM
+- 11 · Seguridad (I): lo que el 2G deja a la vista
+- 12 · Seguridad (II): la estación base falsa
+- 13 · Modernizar una BTS de 2012
+
+## Para consultar
+
+- [Glosario GSM](docs/glosario-gsm.md): los términos de la serie, cada uno con dónde se ve en
+  el laboratorio.
+- [El hardware](docs/hardware.md): qué hay dentro de la caja, por qué el reloj de 52 MHz y lo
+  que aprendí rescatándola (la fuente, la ganancia, el límite de potencia).
+- [La configuración de laboratorio, comentada](docs/configuracion-lab.md): los parámetros de
+  OpenBTS que he tocado y para qué sirve cada uno.
+
 ## Qué hay
 
 - [`parches/`](parches/): los cambios que hice al código de OpenBTS 2.6 y a `kal`. Corrigen el
@@ -27,6 +56,7 @@ El repositorio irá creciendo con la serie: cada episodio añadirá su material.
   permiten un remitente con nombre y pasan a la central la celda desde la que se llama.
 - [`img/`](img/): diagramas de los artículos.
 - [`fotos/`](fotos/): el equipo por fuera y por dentro, y los móviles en la red del laboratorio.
+- [`docs/`](docs/): glosario, hardware y configuración.
 
 ## Privacidad
 
