@@ -1,0 +1,71 @@
+--- /usr/local/src/kal-0.3/usrp_source.cc	2012-02-29 12:33:32.000000000 +0100
++++ usrp_source.cc	2026-12-11 10:43:36.687085000 +0100
+@@ -147,6 +147,8 @@
+ /*
+  * open() should be called before multiple threads access usrp_source.
+  */
++double g_kal_gain = -1;	// LAB: -g de kal
++
+ int usrp_source::open(usrp_side side, usrp_rx_ant antenna, int fpga_clock) {
+ 
+ 	int do_set_decim = 0;
+@@ -192,9 +194,12 @@
+ 
+ 	m_u_rx->set_mux(m_u_rx->determine_rx_mux_value(ss));
+ 
+-	// no idea if this is a good gain for most boards
+-	m_db_rx->set_gain(m_db_rx->gain_min() +
+-	   0.70 * (m_db_rx->gain_max() - m_db_rx->gain_min()));
++	// LAB: ganancia fijable con -g (antes: siempre el 70 % del rango)
++	printf("Rango de ganancia RX: %.1f a %.1f dB\n", m_db_rx->gain_min(), m_db_rx->gain_max());
++	double g = (g_kal_gain >= 0) ? g_kal_gain :
++	   m_db_rx->gain_min() + 0.70 * (m_db_rx->gain_max() - m_db_rx->gain_min());
++	bool ok = m_db_rx->set_gain(g);
++	printf("Ganancia RX: %.1f dB (%s)\n", g, ok ? "aceptada" : "RECHAZADA");
+ 	printf("Antenna: %s\n", antenna==ant_RX2?"RX2":"TX/RX");
+ 	m_db_rx->select_rx_antenna(antenna); // RFX RX-only antenna
+ 
+--- /usr/local/src/kal-0.3/kal.cc	2012-02-29 12:33:32.000000000 +0100
++++ kal.cc	2026-12-11 10:43:36.687085000 +0100
+@@ -40,6 +40,7 @@
+ #include <ncurses.h>
+ 
+ #include "usrp_source.h"
++extern double g_kal_gain;	// LAB
+ #include "fcch_detector.h"
+ 
+ static const char VERSION_STR[] = "0.3";
+@@ -185,7 +186,7 @@
+ 	printf("Copyright (c) 2009, Joshua Lackey, Alexander Chemeris\n");
+ 	printf("Distributed under Simplified BSD license.\n");
+ 	printf("\n");
+-	printf("Usage: %s <-f frequency> [-F USRP_freq] [-R side] [-A antenna] [-N frames] [-O offsets] [-uh]\n", basename(prog));
++	printf("Usage: %s <-f frequency> [-F USRP_freq] [-R side] [-A antenna] [-N frames] [-O offsets] [-g gain] [-uh]\n", basename(prog));
+ 	printf("\t-f frequency - ARFCN frequency\n");
+ 	printf("\t-F USRP_freq - USRP reference frequency, defaults to 64MHz\n");
+ 	printf("\t-R db side   - \"A\" or \"B\", default=B\n");
+@@ -193,6 +194,7 @@
+ 	printf("\t-N frames    - number of frames to wait before \"FCCH not found\" decision, default=%d\n", NOTFOUND_DEFAULT);
+ 	printf("\t-O offsets   - number of offsets to average, default=%d\n", AVG_COUNT_DEFAULT);
+ 	printf("\t-u           - display continuously\n");
++	printf("\t-g gain      - RX gain in dB (LAB patch), default=70%% of range\n");
+ 	printf("\t-h           - help\n");
+ 	exit(-1);
+ }
+@@ -221,11 +223,15 @@
+ 	unsigned int retval = 0;
+ 
+ 
+-	while((c = getopt(argc, argv, "f:F:R:A:d:N:O:uh?")) != EOF) {
++	while((c = getopt(argc, argv, "f:F:R:A:d:N:O:g:uh?")) != EOF) {
+ 		switch(c) {
+ 			case 'f':
+ 				freq = strtod(optarg, 0);
+ 				break;
++			case 'g':
++				g_kal_gain = strtod(optarg, 0);
++				break;
++
+ 			case 'F':
+ 				fpga_clock = strtod(optarg, 0);
+ 				break;
