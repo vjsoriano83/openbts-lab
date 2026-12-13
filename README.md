@@ -18,7 +18,7 @@ El repositorio irá creciendo con la serie: cada episodio añadirá su material.
 
 | Nº | Episodio | Material aquí |
 |---|---|---|
-| 0 | Francia apagó el 2G. Yo acabo de encender uno en mi garaje *(enlace cuando se publique)* | [fotos](fotos/), [diagramas](img/), [parches](parches/) |
+| 0 | [Francia apagó el 2G. Yo acabo de encender uno en mi garaje](https://www.linkedin.com/pulse/francia-apag%C3%B3-el-2g-yo-acabo-de-encender-uno-en-mi-soriano-t%C3%A1rrega-uppde/) | [fotos](fotos/), [diagramas](img/), [parches](parches/) |
 
 ## Qué hay
 
