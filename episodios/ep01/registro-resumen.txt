@@ -1,0 +1,55 @@
+Mensajes principales de registro.pcap (sin los System Information, los avisos vacíos ni los informes de medida).
+Generado con tshark a partir de la captura saneada. Tiempo en segundos desde el inicio.
+
+trama   t (s)  sentido  canal   mensaje
+------------------------------------------------------------------------------
+   29    6.23  bajada   CCCH    (RR) Immediate Assignment
+   34    6.54  subida   SDCCH   (MM) Location Updating Request
+   35    6.54  bajada   SDCCH   (MM) Location Updating Request   [eco de la red: UA]
+   43    7.01  bajada   SDCCH   (MM) MM Information
+   48    7.24  bajada   SDCCH   (MM) Location Updating Accept
+   72    8.66  bajada   SDCCH   (SMS) CP-DATA (RP) RP-DATA (Network to MS)
+   74    8.89  subida   SDCCH   (SMS) CP-ACK
+   79    9.13  subida   SDCCH   (SMS) CP-DATA (RP) RP-ACK (MS to Network)
+   81    9.13  bajada   SDCCH   (SMS) CP-ACK
+   83    9.27  bajada   SDCCH   (RR) Channel Release
+  119   13.73  bajada   CCCH    (RR) Immediate Assignment
+  122   14.07  subida   SDCCH   (MM) Location Updating Request
+  123   14.07  bajada   SDCCH   (MM) Location Updating Request   [eco de la red: UA]
+  131   14.54  bajada   SDCCH   (MM) MM Information
+  136   14.78  bajada   SDCCH   (MM) Location Updating Accept
+  160   16.19  bajada   SDCCH   (SMS) CP-DATA (RP) RP-DATA (Network to MS)
+  162   16.42  subida   SDCCH   (SMS) CP-ACK
+  167   16.66  subida   SDCCH   (SMS) CP-DATA (RP) RP-ACK (MS to Network)
+  169   16.66  bajada   SDCCH   (SMS) CP-ACK
+  171   16.81  bajada   SDCCH   (RR) Channel Release
+  184   17.81  bajada   CCCH    (RR) Immediate Assignment
+  190   18.09  subida   SDCCH   (MM) IMSI Detach Indication
+  191   18.09  bajada   SDCCH   (MM) IMSI Detach Indication   [eco de la red: UA]
+  192   18.09  bajada   SDCCH   (RR) Channel Release
+  236   22.91  bajada   CCCH    (RR) Immediate Assignment
+  241   23.25  subida   SDCCH   (MM) Location Updating Request
+  242   23.25  bajada   SDCCH   (MM) Location Updating Request   [eco de la red: UA]
+  251   23.72  bajada   SDCCH   (MM) MM Information
+  254   23.95  bajada   SDCCH   (MM) Location Updating Accept
+  281   25.37  bajada   SDCCH   (SMS) CP-DATA (RP) RP-DATA (Network to MS)
+  286   25.60  subida   SDCCH   (SMS) CP-ACK
+  289   25.84  subida   SDCCH   (SMS) CP-DATA (RP) RP-ACK (MS to Network)
+  291   25.84  bajada   SDCCH   (SMS) CP-ACK
+  296   25.99  bajada   SDCCH   (RR) Channel Release
+  609   71.94  bajada   CCCH    (RR) Immediate Assignment
+  614   72.21  subida   SDCCH   (MM) CM Service Request
+  615   72.21  bajada   SDCCH   (MM) CM Service Request   [eco de la red: UA]
+  616   72.21  bajada   SDCCH   (MM) CM Service Accept
+  624   72.68  subida   SDCCH   (CC) Setup
+  626   72.68  bajada   SDCCH   (CC) Call Proceeding
+  634   73.15  bajada   SDCCH   (RR) Assignment Command
+  640   73.57  subida   TCH/F   (RR) Assignment Complete
+  645   73.83  subida   TCH/F   (CC) Connect Acknowledge
+  648   74.05  bajada   SDCCH   (RR) Assignment Command
+  658   74.95  bajada   SDCCH   (RR) Assignment Command
+  669   75.86  bajada   SDCCH   (RR) Assignment Command
+  680   76.76  bajada   SDCCH   (RR) Assignment Command
+  690   77.66  bajada   SDCCH   (RR) Assignment Command
+  768   85.15  subida   TCH/F   (CC) Disconnect
+  772   85.29  subida   TCH/F   (CC) Release Complete
