@@ -34,7 +34,7 @@ puede cambiar según vayan las pruebas:
 - 7 · HLR y VLR: la memoria de la red
 - 8 · El SMSC: mensajes que esperan
 - 9 · Dos centrales que se hablan: la interconexión con la centralita de casa
-- 9b · El 112: cómo sabe la red adónde mandar una emergencia
+- 9 bis · El 112: cómo sabe la red adónde mandar una emergencia
 - 10 · La tarjeta SIM
 - 11 · Seguridad (I): lo que el 2G deja a la vista
 - 12 · Seguridad (II): la estación base falsa
@@ -69,10 +69,10 @@ recortadas, con una etiqueta distinta para cada equipo: `192.168.X.XX` es el Ope
 
 En España, como en casi todo el mundo, la banda de 900 MHz está adjudicada a los operadores y no
 hay ningún canal libre: emitir en ella sin licencia no está permitido. Mi laboratorio emite a muy
-baja potencia, dentro de un garaje, solo para mis dos teléfonos y con las llamadas de emergencia
-bloqueadas en la propia celda. Si quieres reproducir algo de esto, hazlo con cables y atenuadores
-o dentro de una jaula de Faraday, o con la autorización correspondiente. Este material es
-divulgativo; no me hago responsable del uso que se haga de él.
+baja potencia, dentro de un garaje, con una lista blanca que solo deja registrarse a mis dos SIM de
+prueba y con las llamadas de emergencia bloqueadas en la propia celda. Si quieres reproducir algo
+de esto, hazlo con cables y atenuadores o dentro de una jaula de Faraday, o con la autorización
+correspondiente. Este material es divulgativo; no me hago responsable del uso que se haga de él.
 
 ## Licencia
 

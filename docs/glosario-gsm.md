@@ -41,7 +41,7 @@ Los identificadores de las SIM y de los móviles (IMSI, IMEI, ICCID) van tapados
 | **CGI** | *Cell Global Identity* = LAI + CI: identifica una celda en el mundo | 460-07-1000-10 |
 | **BSIC** | *Base Station Identity Code* = NCC + BCC: distingue celdas vecinas en la misma frecuencia | NCC 0 + BCC 2 → BSIC 2 |
 | **NCC / BCC** | *Network Colour Code* / *Base station Colour Code* | `GSM.NCC 0`, `GSM.BCC 2`. El BCC fija la secuencia de entrenamiento (`SETTSC 2`) |
-| **Vecinas (BA list)** | Lista de frecuencias de celdas vecinas que el móvil debe medir | `GSM.Neighbors 39 41 43` (no existen) |
+| **Vecinas (BA list)** | Lista de frecuencias de celdas vecinas que el móvil debe medir (la celda la envía en el SI2 en reposo y en el SI5 durante una llamada) | `GSM.Neighbors 39 41 43` (no existen) |
 | **RA / RAC** | *Routing Area*: equivalente del LA para datos (GPRS) | No aplica |
 | **TA / TAC (en 4G)** | *Tracking Area* / *Tracking Area Code*: el "LAC" de LTE y 5G | No aplica (2G) |
 
@@ -58,7 +58,7 @@ Los identificadores de las SIM y de los móviles (IMSI, IMEI, ICCID) van tapados
 | **MSC** | *Mobile Switching Center*: la central; encamina llamadas, controla la movilidad | Asterisk (`extensions.conf`) + la parte de control de OpenBTS |
 | **GMSC** | MSC pasarela hacia otras redes | El FreePBX de casa, enlazado por SIP, hace de pasarela hacia la red pública |
 | **VLR** | *Visitor Location Register*: copia de los abonados presentes en la zona del MSC (con su TMSI y LAI) | Tabla TMSI de OpenBTS (`tmsis`, `TMSITable.txt`) + registro SIP de Asterisk |
-| **HLR** | *Home Location Register*: base de datos maestra de abonados (IMSI, MSISDN, servicios, dónde está) | `sip.conf` y `extensions.conf` de Asterisk |
+| **HLR** | *Home Location Register*: base de datos maestra de abonados (IMSI, MSISDN, servicios y en qué VLR está; la zona concreta la lleva el VLR). Un operador puede tener varios | `sip.conf` y `extensions.conf` de Asterisk |
 | **AuC** | *Authentication Center*: guarda el Ki y genera los tríos RAND/SRES/Kc | No existe en OpenBTS 2.6 |
 | **EIR** | *Equipment Identity Register*: lista blanca/gris/negra de IMEI (terminales robados) | No existe |
 | **SMSC** | *Short Message Service Center*: guarda y reenvía los SMS | `smqueue` |
@@ -105,7 +105,7 @@ Los identificadores de las SIM y de los móviles (IMSI, IMEI, ICCID) van tapados
 | **RSSI** | Potencia recibida en la BTS | `RSSI` en `chans` y en el log |
 | **Control de potencia** | La red ordena al móvil cuánto emitir (y la BTS ajusta la suya) | `TXPWR` en `chans`; `GSM.MS.Power.*` |
 | **DTX / DRX** | Transmisión discontinua (silencios) / recepción discontinua (ahorro en reposo) | |
-| **C1 / C2** | Criterios de selección y reselección de celda | `GSM.CS.*` |
+| **C1 / C2** | Criterios de selección y reselección de celda. El C2 añade desplazamientos y penalizaciones opcionales del SI3 | `GSM.CS.*`. Esta celda no emite los parámetros del C2 (Wireshark: `Selection Parameters: Not Present`), así que C2 = C1 |
 | **Salto de frecuencia** | Cambio de portadora en cada trama | No: una sola portadora |
 | **Handover** | Traspaso de una llamada a otra celda | No: una sola celda |
 
@@ -148,7 +148,7 @@ Los identificadores de las SIM y de los móviles (IMSI, IMEI, ICCID) van tapados
 | **SS / USSD** | Servicios suplementarios / códigos `*#…#` | `service not supported` al marcar `1` |
 | **A3 / A8 / A5 / COMP128** | Autenticación / generación de Kc / cifrado de la radio / algoritmo A3+A8 de las SIM antiguas | Clasificación de A5 en el *classmark* del log |
 | **RAND / SRES / Kc** | Desafío / respuesta / clave de cifrado de sesión | No se usan |
-| **Classmark** | Capacidades del móvil (potencia, cifrados soportados…) | `classmark=(… A5/1=0 A5/2=0 A5/3=1 powerCap=3 …)` |
+| **Classmark** | Capacidades del móvil (potencia, cifrados soportados…) | `classmark=(… A5/1=0 A5/2=0 A5/3=1 powerCap=3 …)`: cifra con A5/1 (ese bit va invertido, 0 = disponible) y con A5/3, no con A5/2; clase de potencia 4 (2 W) |
 
 ## 8. Voz
 
@@ -166,6 +166,6 @@ Los identificadores de las SIM y de los móviles (IMSI, IMEI, ICCID) van tapados
 | MSC / VLR | MME (+ IMS para la voz) | AMF (+ IMS) |
 | HLR / AuC | HSS | UDM / AUSF |
 | TMSI | GUTI (M-TMSI) | 5G-GUTI |
-| IMSI | IMSI | SUPI (cifrado como SUCI) |
+| IMSI | IMSI | SUPI (puede viajar cifrado, como SUCI, si el operador lo activa; solo en 5G SA) |
 | A3/A8 (COMP128) | Milenage / TUAK | Milenage / TUAK |
 | Solo la red autentica al móvil | Autenticación mutua (AKA) | AKA mejorada |
