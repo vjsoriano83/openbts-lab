@@ -19,13 +19,13 @@ El repositorio irá creciendo con la serie: cada episodio añadirá su material.
 | Nº | Episodio | Material aquí |
 |---|---|---|
 | 0 | [Francia apagó el 2G. Yo acabo de encender uno en mi garaje](https://www.linkedin.com/pulse/francia-apag%C3%B3-el-2g-yo-acabo-de-encender-uno-en-mi-soriano-t%C3%A1rrega-uppde/) | [fotos](fotos/), [diagramas](img/), [parches](parches/) |
+| 1 | [Tu número de teléfono no está en tu SIM](https://www.linkedin.com/pulse/tu-n%C3%BAmero-de-tel%C3%A9fono-est%C3%A1-en-sim-v%C3%ADctor-soriano-t%C3%A1rrega-0ekae/) | [captura del registro, guía de qué mirar e imágenes](episodios/ep01/) |
 
 ## Próximos episodios
 
 La serie recorre la red elemento a elemento, siempre con lo que se ve en el equipo. El orden
 puede cambiar según vayan las pruebas:
 
-- 1 · El móvil y sus identidades (IMSI, IMEI, TMSI)
 - 2 · La interfaz radio (I): la celda se anuncia
 - 3 · La interfaz radio (II): canales, potencia y distancia
 - 4 · La BTS: una radio definida por software

@@ -1,8 +1,7 @@
 # Episodio 1 · El móvil y sus identidades
 
-Material del episodio 1 de la serie ["Una red GSM por dentro"](../../README.md): *Tu número de
-teléfono no está en tu SIM*. El artículo se enlaza desde la tabla de episodios del README
-principal en cuanto se publica.
+Material del episodio 1 de la serie ["Una red GSM por dentro"](../../README.md): [*Tu número de
+teléfono no está en tu SIM*](https://www.linkedin.com/pulse/tu-n%C3%BAmero-de-tel%C3%A9fono-est%C3%A1-en-sim-v%C3%ADctor-soriano-t%C3%A1rrega-0ekae/), publicado el 20-dic-2026.
 
 ## Qué hay
 
