@@ -1,0 +1,150 @@
+RESUMEN DE LA DIFUSIÓN DE LA CELDA (episodio 2)
+Laboratorio OpenBTS · ARFCN 51 · capturas GSMTAP del 11-dic-2026
+
+1. LA RUEDA DE MENSAJES (difusion-antes.pcap)
+
+Un System Information por multitrama de 51 (235 ms), siempre en la trama 2 del ciclo.
+TC = (número de trama / 51) módulo 8 decide qué mensaje toca.
+
+trama  segundo  nº trama GSM  mod 51  TC  mensaje
+    1    0.000       1031273       2   5  SI2
+    2    0.236       1031324       2   6  SI3
+    3    0.472       1031375       2   7  SI4
+    4    0.744       1031426       2   0  SI1
+    5    0.938       1031477       2   1  SI2
+    6    1.256       1031528       2   2  SI3
+    7    1.410       1031579       2   3  SI4
+    8    1.646       1031630       2   4  SI3
+    9    1.882       1031681       2   5  SI2
+   10    2.117       1031732       2   6  SI3
+   11    2.348       1031783       2   7  SI4
+   12    2.586       1031834       2   0  SI1
+   13    2.820       1031885       2   1  SI2
+   14    3.055       1031936       2   2  SI3
+   15    3.303       1031987       2   3  SI4
+   16    3.532       1032038       2   4  SI3
+   17    3.816       1032089       2   5  SI2
+   18    4.003       1032140       2   6  SI3
+   19    4.234       1032191       2   7  SI4
+   20    4.470       1032242       2   0  SI1
+   21    4.737       1032293       2   1  SI2
+
+En una rueda de 8 multitramas (1,88 s): SI1 una vez (TC 0), SI2 dos (TC 1 y 5),
+SI3 tres (TC 2, 4 y 6) y SI4 dos (TC 3 y 7).
+
+2. LOS CUATRO MENSAJES, TAL COMO LOS DECODIFICA WIRESHARK (difusion-despues.pcap, tramas 2, 3, 4 y 1)
+
+    GSM CCCH - System Information Type 1
+        Message Type: System Information Type 1
+        Cell Channel Description
+            10.. 111. = Format Identifier: variable bit map (0x47)
+            List of ARFCNs = 0
+        RACH Control Parameters
+            01.. .... = Max retrans: Maximum 2 retransmissions (1)
+            ..11 10.. = Tx-integer: 32 slots used to spread transmission (14)
+            .... ..0. = CELL_BARR_ACCESS: The cell is not barred (0)
+            .... ...1 = RE: Call Reestablishment not allowed in the cell (1)
+            ACC: 0x0400
+        SI 1 Rest Octets
+            L... .... = NCH position: Not Present
+            .L.. .... = Band Indicator: 1800
+
+    GSM CCCH - System Information Type 2
+        Message Type: System Information Type 2
+        Neighbour Cell Description - BCCH Frequency List
+            ..0. .... = EXT-IND: The information element carries the complete BA (0)
+            ...0 .... = BA-IND: 0
+            10.. 111. = Format Identifier: variable bit map (0x47)
+            List of ARFCNs = 39 41 43
+        NCC Permitted
+            NCC Permitted: 0x01
+        RACH Control Parameters
+            01.. .... = Max retrans: Maximum 2 retransmissions (1)
+            ..11 10.. = Tx-integer: 32 slots used to spread transmission (14)
+            .... ..0. = CELL_BARR_ACCESS: The cell is not barred (0)
+            .... ...1 = RE: Call Reestablishment not allowed in the cell (1)
+            ACC: 0x0400
+
+    GSM CCCH - System Information Type 3
+        Message Type: System Information Type 3
+        Cell Identity - CI (10)
+            Cell CI: 0x000a (10)
+        Location Area Identification (LAI)
+            Location Area Identification (LAI) - MCC 460 China, MNC 07 China Mobile, LAC 1000
+        Control Channel Description
+            0... .... = MSCR: MSC is Release '98 or older (0)
+            .1.. .... = ATT: MSs in the cell shall apply IMSI attach and detach procedure (1)
+            ..01 0... = BS_AG_BLKS_RES: 2
+            .... .001 = CCCH-CONF: 1 basic physical channel used for CCCH, combined with SDCCHs (1)
+            .00. .... = CBQ3: Iu mode not supported (0)
+            .... .010 = BS-PA-MFRMS: 2
+            T3212: 2
+        Cell Options (BCCH)
+            .0.. .... = PWRC: False
+            ..10 .... = DTX (BCCH): The MSs shall not use uplink discontinuous transmission (2)
+            .... 1111 = Radio Link Timeout: 64 (15)
+        Cell Selection Parameters
+            011. .... = Cell Reselection Hysteresis: 3
+            ...0 1011 = MS TXPWR MAX CCH: 11
+            0... .... = ACS: False
+            .1.. .... = NECI: 1
+            ..00 0000 = RXLEV-ACCESS-MIN: < -110 dBm (0)
+        RACH Control Parameters
+            01.. .... = Max retrans: Maximum 2 retransmissions (1)
+            ..11 10.. = Tx-integer: 32 slots used to spread transmission (14)
+            .... ..0. = CELL_BARR_ACCESS: The cell is not barred (0)
+            .... ...1 = RE: Call Reestablishment not allowed in the cell (1)
+            ACC: 0x0400
+        SI 3 Rest Octets
+            L... .... = Selection Parameters: Not Present
+            .L.. .... = Optional Power Offset: Not Present
+            ..L. .... = SYSTEM INFORMATION TYPE 2ter: Not available
+            ...L .... = Early Classmark Sending: Not Allowed
+            .... L... = Scheduling if and where: Not Present
+            .... .L.. = GPRS Indicator: Not Present
+            .... ..L. = 3G Early Classmark Sending Restriction: Neither UTRAN, CDMA2000 nor GERAN IU MODE CLASSMARK CHANGE message shall be sent with the Early classmark sending
+            .... ...L = SI2quater Indicator: Not Present
+            0... .... = SI13alt Position: If Iu mode is supported in the cell, SYSTEM INFORMATION TYPE 13alt message is sent on BCCH Norm
+            .L.. .... = SI21 Indicator: Not Present
+
+    GSM CCCH - System Information Type 4
+        Message Type: System Information Type 4
+        Location Area Identification (LAI)
+            Location Area Identification (LAI) - MCC 460 China, MNC 07 China Mobile, LAC 1000
+        Cell Selection Parameters
+            011. .... = Cell Reselection Hysteresis: 3
+            ...0 1011 = MS TXPWR MAX CCH: 11
+            0... .... = ACS: False
+            .1.. .... = NECI: 1
+            ..00 0000 = RXLEV-ACCESS-MIN: < -110 dBm (0)
+        RACH Control Parameters
+            01.. .... = Max retrans: Maximum 2 retransmissions (1)
+            ..11 10.. = Tx-integer: 32 slots used to spread transmission (14)
+            .... ..0. = CELL_BARR_ACCESS: The cell is not barred (0)
+            .... ...1 = RE: Call Reestablishment not allowed in the cell (1)
+            ACC: 0x0400
+        SI 4 Rest Octets
+            SI4 Rest Octets_O
+                L... .... = Selection Parameters: Not Present
+                .L.. .... = Optional Power Offset: Not Present
+                ..L. .... = GPRS Indicator: Not Present
+            ...L .... = SI4 Rest Octets_S: Not Present
+            .... L... = Break Indicator: Additional parameters "SI4 Rest Octets_S" are not sent in SYSTEM INFORMATION TYPE 7 and 8
+
+3. ANTES Y DESPUÉS DE CORREGIR LA CONFIGURACIÓN
+
+difusion-antes.pcap    (07:40)  ACC: 0x0000  -> emergencias abiertas, aunque la configuración decía bloqueadas
+difusion-despues.pcap  (11:42)  ACC: 0x0400  -> bit 10 activo: emergencias bloqueadas para las clases 0 a 9
+
+4. CAMBIOS EN CALIENTE (difusion-despues.pcap)
+
+trama  segundo  hora      mensaje  qué cambia
+  399    93.68  11:44:03  SI2      vecina 108 (celda real, bloque de Vodafone)
+ 1087   255.63  11:46:45  SI2      vecinas 39, 41 y 43 (de fábrica)
+ 1510   355.20  11:48:25  SI3      RXLEV-ACCESS-MIN 50 (-60 dBm)
+ 1513   355.90  11:48:25  SI4      RXLEV-ACCESS-MIN 50 (-60 dBm)
+ 1886   443.70  11:49:53  SI3      RXLEV-ACCESS-MIN 0 (-110 dBm)
+ 1889   444.41  11:49:54  SI4      RXLEV-ACCESS-MIN 0 (-110 dBm)
+
+Los cambios se hacen desde la consola de OpenBTS sin reiniciar la celda: el número de trama
+avanza de 51 en 51 durante los 13 minutos, sin un solo hueco.
